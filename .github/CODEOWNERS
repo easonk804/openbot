@@ -1,0 +1,6 @@
+# Replace @YOUR_GITHUB_USERNAME with the actual maintainer handle before enabling branch protection.
+* @YOUR_GITHUB_USERNAME
+
+# Optional focused ownership examples
+.github/workflows/ @YOUR_GITHUB_USERNAME
+src/gateway/ @YOUR_GITHUB_USERNAME

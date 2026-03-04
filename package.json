@@ -1,0 +1,44 @@
+{
+  "name": "openbot",
+  "version": "0.1.0",
+  "description": "OpenClaw distilled — single gateway, multi-channel AI assistant (≤10k LOC)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/easonk804/openbot.git"
+  },
+  "homepage": "https://github.com/easonk804/openbot",
+  "bugs": {
+    "url": "https://github.com/easonk804/openbot/issues"
+  },
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": { "openbot": "openbot.mjs" },
+  "scripts": {
+    "build": "tsc",
+    "gateway": "node openbot.mjs gateway",
+    "gateway:dev": "node --watch openbot.mjs gateway",
+    "p3:bench": "node scripts/p3-benchmark.mjs",
+    "start": "node openbot.mjs gateway",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "commander": "^12.0.0",
+    "croner": "^10.0.1",
+    "discord.js": "^14.14.1",
+    "grammy": "^1.39.3",
+    "json5": "^2.2.3",
+    "@mozilla/readability": "^0.6.0",
+    "linkedom": "^0.18.12",
+    "@slack/bolt": "^4.6.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/ws": "^8.5.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  },
+  "engines": { "node": ">=20.0.0" }
+}

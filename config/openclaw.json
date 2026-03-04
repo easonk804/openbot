@@ -1,0 +1,48 @@
+{
+  "gateway": { "port": 8765, "wsToken": null, "webhookToken": null, "bindHost": "127.0.0.1" },
+  "agents": {
+    "list": [{ "id": "main" }, { "id": "coding" }],
+    "defaultId": "main",
+    "bindings": [
+      { "agentId": "coding", "match": { "channel": "slack", "teamId": "T123" } }
+    ]
+  },
+  "channels": {
+    "line": {
+      "verifyToken": null,
+      "accessToken": null,
+      "outgoingWebhookUrl": null
+    },
+    "feishu": {
+      "verifyToken": null,
+      "appId": null,
+      "appSecret": null,
+      "outgoingWebhookUrl": null
+    }
+  },
+  "session": { "dmScope": "per-channel-peer", "maxMessagesPerSession": 50, "maxTokensPerSession": 16000 },
+  "model": { "provider": "openai", "apiKey": null, "baseUrl": null },
+  "tools": {
+    "search": {
+      "strategy": "fallback",
+      "providerOrder": ["brave", "tavily", "serpapi"],
+      "provider": "brave",
+      "apiKey": null,
+      "baseUrl": null,
+      "defaultLimit": 5,
+      "timeoutMs": 12000,
+      "providers": {
+        "brave": { "enabled": true, "apiKey": null, "baseUrl": null },
+        "tavily": { "enabled": true, "apiKey": null, "baseUrl": null },
+        "serpapi": { "enabled": true, "apiKey": null, "baseUrl": null }
+      }
+    },
+    "http": {
+      "enabled": true,
+      "allowDomains": [],
+      "allowHeaders": ["accept", "content-type", "authorization", "x-api-key"],
+      "timeoutMs": 12000,
+      "maxResponseChars": 12000
+    }
+  }
+}

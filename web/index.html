@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OpenBot WebChat</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="page" style="max-width: 760px;">
+    <header class="topbar">
+      <h1 class="brand">OpenBot WebChat</h1>
+      <nav class="links">
+        <a class="link" href="/panel">控制面板</a>
+      </nav>
+    </header>
+    <div id="status" class="muted">Connecting...</div>
+    <div id="log" class="log" style="margin: 8px 0;"></div>
+    <input id="input" type="text" placeholder="Type a message..." style="width:100%;" />
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

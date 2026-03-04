@@ -1,0 +1,24 @@
+{
+  "gateway": {
+    "port": 8878,
+    "bindHost": "127.0.0.1",
+    "wsToken": null,
+    "webhookToken": null
+  },
+  "agents": {
+    "list": [{ "id": "main" }, { "id": "coding" }],
+    "defaultId": "main",
+    "bindings": []
+  },
+  "channels": {},
+  "session": {
+    "dmScope": "per-channel-peer",
+    "maxMessagesPerSession": 50,
+    "maxTokensPerSession": 16000
+  },
+  "model": {
+    "provider": "openai",
+    "apiKey": null,
+    "baseUrl": null
+  }
+}

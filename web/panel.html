@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OpenBot 员工平台</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div>
+        <h1 class="brand">OpenBot 员工平台</h1>
+        <p class="muted" style="margin: 4px 0 0;">像带团队一样，安排你的 AI 员工们一起干活</p>
+      </div>
+      <nav class="links">
+        <a class="link" href="/chat">WebChat</a>
+        <a class="link" href="/health" target="_blank" rel="noreferrer">/health</a>
+      </nav>
+    </header>
+
+    <div class="grid">
+      <section class="card" id="employee-hub-card">
+        <h2>员工总控台</h2>
+        <div class="row" style="margin-bottom: 10px;">
+          <label class="muted">面板口令（外网部署才需要）</label>
+          <input id="panel-token" type="password" placeholder="可选：x-openbot-token" style="min-width: 220px;" />
+          <span class="muted" id="employees-count">当前员工：0</span>
+        </div>
+
+        <div class="row" style="margin-bottom: 12px;">
+          <input id="hire-name" type="text" placeholder="员工昵称（如：小夏）" style="min-width: 160px;" />
+          <input id="hire-role" type="text" placeholder="岗位（如：信息侦察员）" style="min-width: 180px;" />
+          <input id="hire-task" type="text" placeholder="给他一句任务内容" style="min-width: 260px; flex: 1;" />
+          <button id="hire-employee-btn" class="primary">新雇一个员工</button>
+        </div>
+        <p id="employee-action-result" class="muted" style="margin: 0 0 12px;"></p>
+
+        <div class="split employee-split">
+          <div>
+            <div class="row" style="margin-bottom: 8px;">
+              <label class="muted">筛选</label>
+              <select id="employee-filter" style="min-width: 140px;">
+                <option value="all">全部状态</option>
+                <option value="running">干活中</option>
+                <option value="idle">空闲</option>
+                <option value="paused">暂停中</option>
+                <option value="error">异常</option>
+              </select>
+              <button id="refresh-employees">刷新员工</button>
+            </div>
+            <div class="employee-list" id="employee-list"></div>
+          </div>
+
+          <div>
+            <div class="employee-detail-head">
+              <strong id="active-employee">请选择员工</strong>
+              <span class="status-dot status-idle" id="employee-status">-</span>
+            </div>
+            <div class="muted" style="margin-bottom: 10px;">统一流程（固定）：</div>
+            <div class="workflow-steps" id="workflow-steps"></div>
+
+            <div style="margin-top: 12px;">
+              <label class="muted" for="employee-task-input">这位员工当前任务</label>
+              <textarea id="employee-task-input" placeholder="输入这位员工要做的事"></textarea>
+              <div class="row" style="margin-top: 8px;">
+                <button id="save-employee-task-btn">保存任务</button>
+                <button id="run-employee-btn" class="primary">给他派活</button>
+                <button id="pause-employee-btn">暂停一下</button>
+                <button id="resume-employee-btn">继续干活</button>
+              </div>
+              <div class="employee-last-output" id="employee-last-output"></div>
+            </div>
+
+            <div style="margin-top: 12px;">
+              <div class="row" style="margin-bottom: 8px;">
+                <strong>这位员工最近动态</strong>
+                <button id="refresh-employee-logs">刷新动态</button>
+              </div>
+              <div class="log" id="employee-logs"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="overview-card">
+        <h2>团队状态总览</h2>
+        <div class="row" style="margin-bottom: 10px;">
+          <button id="refresh-overview" class="primary">刷新总览</button>
+          <label class="row" style="gap:6px;">
+            <input id="auto-refresh" type="checkbox" />
+            <span class="muted">15s 自动刷新</span>
+          </label>
+        </div>
+        <div class="row" style="margin-bottom: 12px;">
+          <div class="score-pill" id="health-score">--</div>
+          <div class="muted" id="health-tier">Tier --</div>
+        </div>
+        <div class="stats" id="health-stats"></div>
+        <div class="mission-progress-wrap">
+          <div class="mission-progress-bar" id="mission-progress-bar"></div>
+        </div>
+        <p class="muted" id="mission-progress-text"></p>
+        <div id="health-findings" class="stack-list muted"></div>
+        <p id="health-error" class="error"></p>
+      </section>
+
+      <section class="card card-half">
+        <h2>成长小目标</h2>
+        <div id="missions-list" class="stack-list"></div>
+        <div class="row" style="margin-top: 12px;">
+          <span class="muted">已解锁徽章</span>
+        </div>
+        <div id="badges-list" class="badge-list"></div>
+      </section>
+
+      <section class="card card-half">
+        <h2>体检报告</h2>
+        <div class="row" style="margin-bottom: 10px;">
+          <button id="refresh-doctor">开始体检</button>
+          <label class="row" style="gap:6px;">
+            <input id="doctor-check-model" type="checkbox" />
+            <span class="muted">顺便检查模型连通（会稍慢）</span>
+          </label>
+        </div>
+        <pre id="doctor-output">等待诊断...</pre>
+      </section>
+
+      <section class="card card-half">
+        <h2>系统设置（已隐藏敏感信息）</h2>
+        <div class="row" style="margin-bottom: 10px;">
+          <button id="refresh-config">刷新配置</button>
+        </div>
+        <pre id="config-output">Loading...</pre>
+      </section>
+
+      <section class="card card-half">
+        <h2>工作动态</h2>
+        <div class="row" style="margin-bottom: 10px;">
+          <button id="refresh-events">刷新事件</button>
+          <label class="muted">limit</label>
+          <input id="events-limit" type="number" value="30" min="1" max="200" style="width: 90px;" />
+        </div>
+        <div class="log" id="events-log"></div>
+      </section>
+
+      <section class="card">
+        <h2>聊天记录（高级调试区）</h2>
+        <div class="row" style="margin-bottom: 10px;">
+          <button id="refresh-sessions">刷新会话</button>
+          <label class="muted">检索</label>
+          <input id="sessions-query" type="text" placeholder="按 session key 过滤" style="min-width: 220px;" />
+          <label class="muted">limit</label>
+          <input id="sessions-limit" type="number" value="100" min="1" max="500" style="width: 90px;" />
+          <span class="muted" id="session-count"></span>
+        </div>
+
+        <div class="split">
+          <div class="session-list" id="session-list"></div>
+          <div>
+            <div class="row" style="margin-bottom: 10px;">
+              <input id="selected-session" type="text" placeholder="session key" style="flex: 1;" />
+              <button id="refresh-messages">拉取消息</button>
+              <button id="delete-session" class="danger">清空会话</button>
+            </div>
+            <div class="log" id="messages-log"></div>
+            <div style="margin-top: 10px;">
+              <textarea id="send-message" placeholder="向当前 session 发送调试消息"></textarea>
+              <div class="row" style="margin-top: 10px;">
+                <button id="send-message-btn" class="primary">发送</button>
+                <span id="send-result" class="muted"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script type="module" src="/panel.js"></script>
+</body>
+</html>
