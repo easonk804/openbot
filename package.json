@@ -26,7 +26,7 @@
   "dependencies": {
     "commander": "^12.0.0",
     "croner": "^10.0.1",
-    "discord.js": "^14.14.1",
+    "discord.js": "^14.26.2",
     "grammy": "^1.39.3",
     "json5": "^2.2.3",
     "@mozilla/readability": "^0.6.0",
