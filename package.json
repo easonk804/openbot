@@ -31,7 +31,7 @@
     "json5": "^2.2.3",
     "@mozilla/readability": "^0.6.0",
     "linkedom": "^0.18.12",
-    "@slack/bolt": "^4.6.0",
+    "@slack/bolt": "^4.7.2",
     "ws": "^8.18.0"
   },
   "devDependencies": {
